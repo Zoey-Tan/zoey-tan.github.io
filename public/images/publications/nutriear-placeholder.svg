@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title">
+  <title id="title">NutriEar publication placeholder image</title>
+  <rect width="800" height="600" fill="#061d36"/>
+  <path d="M70 330C150 200 215 440 300 310s150-185 238-28 122 95 196-24" fill="none" stroke="#53c7e6" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="300" cy="310" r="18" fill="#88c2da"/>
+  <circle cx="538" cy="282" r="18" fill="#53c7e6"/>
+  <text x="58" y="90" fill="#eaf5ff" font-family="JetBrains Mono, monospace" font-size="32" font-weight="700">paper.placeholder</text>
+  <text x="58" y="132" fill="#a2b4ca" font-family="Inter, sans-serif" font-size="23">NutriEar / dietary sensing</text>
+</svg>

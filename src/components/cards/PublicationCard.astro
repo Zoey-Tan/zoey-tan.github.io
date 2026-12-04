@@ -1,0 +1,45 @@
+---
+import Tag from '@components/common/Tag.astro';
+
+type Publication = {
+  title: string;
+  authors: string[];
+  venue: string;
+  date: string;
+  year: number;
+  thumbnail: string;
+  shortDescription: string;
+  paperLink: string;
+  tags: string[];
+};
+
+const { publication } = Astro.props as { publication: Publication };
+---
+
+<article
+  class="panel group grid gap-5 rounded-lg p-5 transition hover:-translate-y-1 hover:border-accent/45 md:grid-cols-[9rem_1fr]"
+>
+  <div class="publication-art aspect-[4/3] w-full rounded-md" style={`--publication-image: url('${publication.thumbnail}')`} aria-hidden="true"></div>
+  <div>
+    <p class="font-mono text-xs text-text-faint">
+      {publication.venue} · {publication.date}
+    </p>
+    <h3 class="mt-2 font-display text-xl font-semibold text-text-primary">
+      {publication.title}
+    </h3>
+    <p class="mt-2 text-sm leading-6 text-text-secondary">
+      {publication.authors.join(', ')}
+    </p>
+    <p class="mt-3 leading-7 text-text-secondary">
+      {publication.shortDescription}
+    </p>
+    <div class="mt-4 flex flex-wrap gap-2">
+      {publication.tags.map((tag) => <Tag label={tag} />)}
+    </div>
+    <div class="mt-5 flex flex-wrap gap-3 text-sm font-semibold">
+      <a class="text-accent hover:text-accent-soft" href={publication.paperLink}
+        >Paper</a
+      >
+    </div>
+  </div>
+</article>

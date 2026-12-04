@@ -1,0 +1,79 @@
+<div class="command-greeting">
+  <span class="command-prompt" aria-hidden="true">zoeytxc ~ $</span>
+  <typewriter-greeting class="command-output" aria-hidden="true">
+    <span class="greeting-text">Hi there! You found me!</span><span class="greeting-cursor"></span>
+  </typewriter-greeting>
+  <span class="sr-only">Hi there! You found me!</span>
+</div>
+
+<script>
+  const greetings = [
+    { text: 'Hi! Found me (well, my site) :)', lang: 'en' },
+    { text: 'Hallo! Gefunden — nur online. ;)', lang: 'de' },
+    { text: '你好！你找到我（的网页）啦！', lang: 'zh' },
+    { text: 'Salut! M-ai găsit... online. :D', lang: 'ro' }
+  ];
+
+  class TypewriterGreeting extends HTMLElement {
+    private timer?: ReturnType<typeof setTimeout>;
+    private motion?: MediaQueryList;
+    private index = 0;
+    private count = 0;
+    private deleting = false;
+
+    private onMotionChange = () => this.start();
+
+    connectedCallback() {
+      this.motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      this.motion.addEventListener('change', this.onMotionChange);
+      this.start();
+    }
+
+    disconnectedCallback() {
+      clearTimeout(this.timer);
+      this.motion?.removeEventListener('change', this.onMotionChange);
+    }
+
+    private start() {
+      clearTimeout(this.timer);
+      this.index = 0;
+      this.count = 0;
+      this.deleting = false;
+      if (this.motion?.matches) {
+        this.render(greetings[0].text);
+        this.classList.add('motion-still');
+        return;
+      }
+      this.classList.remove('motion-still');
+      this.render('');
+      this.timer = setTimeout(() => this.tick(), 350);
+    }
+
+    private render(value: string) {
+      const output = this.querySelector<HTMLElement>('.greeting-text');
+      const greeting = greetings[this.index];
+      if (output) { output.textContent = value; output.lang = greeting.lang; }
+    }
+
+    private tick() {
+      const characters = Array.from(greetings[this.index].text);
+      this.count += this.deleting ? -1 : 1;
+      this.render(characters.slice(0, this.count).join(''));
+
+      if (!this.deleting && this.count === characters.length) {
+        this.deleting = true;
+        this.timer = setTimeout(() => this.tick(), 2100);
+      } else if (this.deleting && this.count === 0) {
+        this.deleting = false;
+        this.index = (this.index + 1) % greetings.length;
+        this.timer = setTimeout(() => this.tick(), 280);
+      } else {
+        this.timer = setTimeout(() => this.tick(), this.deleting ? 38 : 73);
+      }
+    }
+  }
+
+  if (!customElements.get('typewriter-greeting')) {
+    customElements.define('typewriter-greeting', TypewriterGreeting);
+  }
+</script>

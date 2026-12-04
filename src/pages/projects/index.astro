@@ -1,0 +1,21 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHeader from '@components/common/PageHeader.astro';
+import Section from '@components/common/Section.astro';
+import ProjectCard from '@components/cards/ProjectCard.astro';
+import { site } from '@config/site';
+import projects from '@data/projects.json';
+---
+
+<BaseLayout title={`Projects | ${site.name}`}>
+  <PageHeader
+    eyebrow="Projects"
+    title="Projects"
+    description="Research projects and exploratory systems around multimodal human sensing, earables, nutrition, and food-related signals."
+  />
+  <Section>
+    <div class="grid gap-5 md:grid-cols-3">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </Section>
+</BaseLayout>

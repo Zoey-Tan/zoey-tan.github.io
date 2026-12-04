@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHeader from '@components/common/PageHeader.astro';
+import Section from '@components/common/Section.astro';
+import PublicationCard from '@components/cards/PublicationCard.astro';
+import { site } from '@config/site';
+import publications from '@data/publications.json';
+---
+
+<BaseLayout title={`Publications | ${site.name}`}>
+  <PageHeader
+    eyebrow="Publications"
+    title="Publications"
+    description="Selected peer-reviewed papers."
+  />
+  <Section>
+    <div class="grid gap-5">
+      {
+        publications.map((publication) => (
+          <PublicationCard publication={publication} />
+        ))
+      }
+    </div>
+  </Section>
+</BaseLayout>

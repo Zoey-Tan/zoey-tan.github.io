@@ -1,0 +1,20 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHeader from '@components/common/PageHeader.astro';
+import Section from '@components/common/Section.astro';
+import PlaceholderNotice from '@components/common/PlaceholderNotice.astro';
+import { site } from '@config/site';
+---
+
+<BaseLayout title={`Notes | ${site.name}`}>
+  <PageHeader
+    eyebrow="Notes"
+    title="Notes"
+    description="A hidden route reserved for future notes or blog posts. It is intentionally excluded from the main navigation."
+  />
+  <Section>
+    <PlaceholderNotice
+      text="Notes are hidden from navigation in src/config/sections.ts. Add MDX content later when the site is ready for public writing."
+    />
+  </Section>
+</BaseLayout>

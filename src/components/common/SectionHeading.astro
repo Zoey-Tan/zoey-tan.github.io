@@ -1,0 +1,47 @@
+---
+type Props = {
+  eyebrow?: string;
+  title: string;
+  description?: string;
+  href?: string;
+  linkLabel?: string;
+};
+
+const {
+  eyebrow,
+  title,
+  description,
+  href,
+  linkLabel = 'View all'
+} = Astro.props;
+---
+
+<div
+  class="mb-7 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between"
+>
+  <div>
+    {eyebrow && <p class="technical-label">{eyebrow}</p>}
+    <h2
+      class="mt-2 max-w-3xl font-display text-3xl font-semibold text-text-primary md:text-4xl"
+    >
+      {title}
+    </h2>
+    {
+      description && (
+        <p class="mt-3 max-w-3xl text-base leading-7 text-text-secondary">
+          {description}
+        </p>
+      )
+    }
+  </div>
+  {
+    href && (
+      <a
+        class="shrink-0 rounded-md border border-line/25 px-3 py-2 text-sm font-semibold text-text-secondary transition hover:border-accent/45 hover:text-text-primary"
+        href={href}
+      >
+        {linkLabel}
+      </a>
+    )
+  }
+</div>

@@ -1,0 +1,41 @@
+---
+import Tag from '@components/common/Tag.astro';
+
+type Project = {
+  title: string;
+  slug: string;
+  shortDescription: string;
+  thumbnail: string;
+  tags: string[];
+  status: string;
+  featured: boolean;
+  hasDetailPage?: boolean;
+};
+
+const { project } = Astro.props as { project: Project };
+const href = project.hasDetailPage ? `/projects/${project.slug}` : '/projects';
+---
+
+<article
+  class="panel group flex h-full flex-col overflow-hidden rounded-lg transition hover:-translate-y-1 hover:border-accent/45"
+>
+  <a href={href} class="block">
+    <img
+      class="aspect-[16/10] w-full border-b border-line/20 bg-surface-raised object-cover"
+      src={project.thumbnail}
+      alt={`Thumbnail placeholder for ${project.title}`}
+    />
+  </a>
+  <div class="flex flex-1 flex-col p-5">
+    <p class="font-mono text-xs text-accent-soft">{project.status}</p>
+    <h3 class="mt-2 font-display text-xl font-semibold text-text-primary">
+      <a href={href}>{project.title}</a>
+    </h3>
+    <p class="mt-3 flex-1 leading-7 text-text-secondary">
+      {project.shortDescription}
+    </p>
+    <div class="mt-4 flex flex-wrap gap-2">
+      {project.tags.map((tag) => <Tag label={tag} />)}
+    </div>
+  </div>
+</article>

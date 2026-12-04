@@ -1,0 +1,67 @@
+---
+import { navSections } from '@config/sections';
+import { site } from '@config/site';
+import Monogram from '@components/common/Monogram.astro';
+---
+
+<header
+  class="sticky top-0 z-40 border-b border-line/20 bg-surface-base/78 backdrop-blur-xl lg:hidden"
+>
+  <div class="container-page flex h-16 items-center justify-between gap-4">
+    <a
+      href="/"
+      class="flex items-center gap-3"
+      aria-label={`${site.name} homepage`}
+    >
+      <Monogram />
+      <span
+        class="hidden font-display text-sm font-semibold text-text-primary sm:inline"
+        >{site.shortName}</span
+      >
+    </a>
+
+    <button
+      class="nav-toggle inline-flex h-10 w-10 items-center justify-center rounded-md border border-line/30 text-text-primary md:hidden"
+      type="button"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      aria-label="Toggle navigation"
+    >
+      <span
+        class="h-0.5 w-5 bg-current before:block before:h-0.5 before:w-5 before:-translate-y-1.5 before:bg-current before:content-[''] after:block after:h-0.5 after:w-5 after:translate-y-1 after:bg-current after:content-['']"
+      ></span>
+    </button>
+
+    <nav
+      id="site-nav"
+      class="site-nav absolute left-4 right-4 top-20 hidden rounded-lg border border-line/25 bg-surface-panel p-3 shadow-glow md:static md:block md:border-0 md:bg-transparent md:p-0 md:shadow-none"
+      aria-label="Primary navigation"
+    >
+      <ul class="flex flex-col gap-1 md:flex-row md:items-center md:gap-2">
+        {
+          navSections.map((section) => (
+            <li>
+              <a
+                href={section.href}
+                class="block rounded-md px-3 py-2 text-sm font-medium text-text-secondary transition hover:bg-surface-raised/70 hover:text-text-primary"
+              >
+                {section.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector('.nav-toggle');
+  const nav = document.querySelector('.site-nav');
+
+  toggle?.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    toggle.setAttribute('aria-expanded', String(!isOpen));
+    nav?.classList.toggle('hidden', isOpen);
+  });
+</script>

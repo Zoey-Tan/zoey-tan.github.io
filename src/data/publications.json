@@ -1,0 +1,26 @@
+[
+  {
+    "title": "NutriEar: Robust Nutrition-Aware Food Classification from In-Ear Acoustic Signals",
+    "authors": ["Zoey Xiaochen Tan", "Yang Liu", "Kayla-Jade Butkow", "Cecilia Mascolo"],
+    "venue": "ACM/IEEE SenSys ’26",
+    "date": "May 2026",
+    "year": 2026,
+    "thumbnail": "/images/publications/nutriear.png",
+    "shortDescription": "Nutrition-aware food classification from in-ear chewing sounds.",
+    "paperLink": "https://doi.org/10.1145/3774906.3802763",
+    "tags": ["earable sensing", "dietary monitoring"],
+    "featured": true
+  },
+  {
+    "title": "PineBuds Pro+: Unlocking In-Ear Audio Sensing on Off-the-Shelf Wireless Earbuds",
+    "authors": ["Qiang Yang", "Zoey Xiaochen Tan", "Boyue Zhang", "Cecilia Mascolo"],
+    "venue": "HeadSys ’26 · ACM MobiSys Workshop",
+    "date": "June 2026",
+    "year": 2026,
+    "thumbnail": "/images/publications/pinebuds-pro-plus.png",
+    "shortDescription": "Opening commercial wireless earbuds to reproducible in-ear audio sensing.",
+    "paperLink": "https://doi.org/10.1145/3812836.3814767",
+    "tags": ["earable sensing", "wireless earbuds"],
+    "featured": false
+  }
+]

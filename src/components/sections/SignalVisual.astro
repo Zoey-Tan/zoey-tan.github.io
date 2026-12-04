@@ -1,0 +1,242 @@
+---
+type Props = {
+  compact?: boolean;
+  variant?: 'panel' | 'ribbon';
+};
+
+const { compact = false, variant = 'panel' } = Astro.props;
+const isRibbon = variant === 'ribbon';
+---
+
+<div
+  class:list={[
+    'relative overflow-hidden',
+    isRibbon
+      ? 'signal-ribbon h-full min-h-[13rem] w-full'
+      : [
+          'panel rounded-lg',
+          compact ? 'min-h-[11rem] p-4' : 'min-h-[24rem] p-6'
+        ]
+  ]}
+  aria-hidden="true"
+>
+  {
+    !isRibbon && (
+      <div
+        class:list={[
+          'absolute rounded-md border border-line/25 bg-surface-base/50 font-mono text-xs text-accent-soft',
+          compact ? 'right-4 top-4 px-2 py-1' : 'right-6 top-6 px-3 py-2'
+        ]}
+      >
+        sensor.trace::near_ear
+      </div>
+    )
+  }
+  <svg
+    class:list={[
+      'absolute inset-0 h-full w-full',
+      isRibbon ? 'opacity-75' : 'opacity-90'
+    ]}
+    viewBox={isRibbon ? '0 0 960 220' : '0 0 620 460'}
+    preserveAspectRatio="xMidYMid meet"
+    role="img"
+  >
+    <defs>
+      <linearGradient id="traceGradient" x1="0" x2="1" y1="0" y2="0">
+        <stop offset="0%" stop-color="rgb(83 199 230)" stop-opacity="0.1"
+        ></stop>
+        <stop offset="52%" stop-color="rgb(83 199 230)" stop-opacity="0.92"
+        ></stop>
+        <stop offset="100%" stop-color="rgb(136 194 218)" stop-opacity="0.18"
+        ></stop>
+      </linearGradient>
+      <filter id="softGlow">
+        <feGaussianBlur stdDeviation="3" result="blur"></feGaussianBlur>
+        <feMerge>
+          <feMergeNode in="blur"></feMergeNode>
+          <feMergeNode in="SourceGraphic"></feMergeNode>
+        </feMerge>
+      </filter>
+    </defs>
+
+    {
+      isRibbon ? (
+        <>
+          <g stroke="rgb(79 113 148)" stroke-opacity="0.18" stroke-width="1">
+            <path d="M48 46H912" />
+            <path d="M48 110H912" />
+            <path d="M48 174H912" />
+            <path d="M132 28V192" />
+            <path d="M300 28V192" />
+            <path d="M468 28V192" />
+            <path d="M636 28V192" />
+            <path d="M804 28V192" />
+          </g>
+
+          <path
+            class="signal-line signal-line-a"
+            d="M22 112 C92 38 152 188 226 111 S356 36 438 108 S580 190 664 104 S814 36 938 112"
+            fill="none"
+            stroke="url(#traceGradient)"
+            stroke-width="3.2"
+            filter="url(#softGlow)"
+          />
+          <path
+            class="signal-line signal-line-b"
+            d="M18 151 C110 122 148 72 226 96 S348 168 430 142 S560 68 652 94 S790 168 940 136"
+            fill="none"
+            stroke="rgb(136 194 218)"
+            stroke-opacity="0.46"
+            stroke-width="2.1"
+          />
+          <path
+            class="signal-line signal-line-c"
+            d="M40 71 C132 36 204 100 286 70 S436 25 526 68 S676 126 910 58"
+            fill="none"
+            stroke="rgb(83 199 230)"
+            stroke-opacity="0.24"
+            stroke-width="2"
+          />
+
+          <g class="node-field">
+            <circle cx="226" cy="111" r="5.5" fill="rgb(83 199 230)" />
+            <circle cx="438" cy="108" r="5.5" fill="rgb(136 194 218)" />
+            <circle cx="664" cy="104" r="5.5" fill="rgb(83 199 230)" />
+            <circle
+              cx="286"
+              cy="70"
+              r="4"
+              fill="rgb(136 194 218)"
+              opacity="0.75"
+            />
+            <circle
+              cx="652"
+              cy="94"
+              r="4"
+              fill="rgb(136 194 218)"
+              opacity="0.75"
+            />
+          </g>
+        </>
+      ) : (
+        <>
+          <g stroke="rgb(79 113 148)" stroke-opacity="0.22" stroke-width="1">
+            <path d="M88 86H532" />
+            <path d="M88 170H532" />
+            <path d="M88 254H532" />
+            <path d="M88 338H532" />
+            <path d="M128 54V386" />
+            <path d="M248 54V386" />
+            <path d="M368 54V386" />
+            <path d="M488 54V386" />
+          </g>
+
+          <path
+            class="signal-line signal-line-a"
+            d="M50 246 C96 150 142 350 188 238 S280 118 326 230 S418 350 470 226 S556 142 600 220"
+            fill="none"
+            stroke="url(#traceGradient)"
+            stroke-width="3"
+            filter="url(#softGlow)"
+          />
+          <path
+            class="signal-line signal-line-b"
+            d="M42 306 C104 278 126 188 180 216 S268 332 320 286 S390 176 454 210 S542 326 604 268"
+            fill="none"
+            stroke="rgb(136 194 218)"
+            stroke-opacity="0.5"
+            stroke-width="2"
+          />
+          <path
+            class="signal-line signal-line-c"
+            d="M68 154 C134 104 178 198 238 158 S334 88 390 146 S492 220 568 142"
+            fill="none"
+            stroke="rgb(83 199 230)"
+            stroke-opacity="0.28"
+            stroke-width="2"
+          />
+
+          <g class="node-field">
+            <circle cx="188" cy="238" r="6" fill="rgb(83 199 230)" />
+            <circle cx="326" cy="230" r="6" fill="rgb(136 194 218)" />
+            <circle cx="470" cy="226" r="6" fill="rgb(83 199 230)" />
+            <circle
+              cx="248"
+              cy="158"
+              r="4"
+              fill="rgb(136 194 218)"
+              opacity="0.75"
+            />
+            <circle
+              cx="454"
+              cy="210"
+              r="4"
+              fill="rgb(136 194 218)"
+              opacity="0.75"
+            />
+          </g>
+        </>
+      )
+    }
+  </svg>
+  {
+    !compact && !isRibbon && (
+      <div class="absolute bottom-6 left-6 max-w-[16rem] rounded-md border border-line/25 bg-surface-base/55 p-4">
+        <p class="font-mono text-xs text-text-faint">modalities</p>
+        <p class="mt-2 text-sm leading-6 text-text-secondary">
+          audio-adjacent traces / motion / behaviour / nutrition context
+        </p>
+      </div>
+    )
+  }
+</div>
+
+<style>
+  .signal-line {
+    stroke-dasharray: 12 18;
+    animation: drift 7s linear infinite;
+  }
+
+  .signal-line-b {
+    animation-duration: 9s;
+    animation-direction: reverse;
+  }
+
+  .signal-line-c {
+    animation-duration: 11s;
+  }
+
+  .node-field circle {
+    animation: pulse 3.8s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  .node-field circle:nth-child(2n) {
+    animation-delay: 0.7s;
+  }
+
+  .signal-ribbon svg {
+    transform: scale(1.04) translateY(-2%);
+    transform-origin: center;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      black 3%,
+      black 97%,
+      transparent
+    );
+  }
+
+  @keyframes drift {
+    to {
+      stroke-dashoffset: -120;
+    }
+  }
+
+  @keyframes pulse {
+    50% {
+      opacity: 0.55;
+      transform: scale(1.25);
+    }
+  }
+</style>

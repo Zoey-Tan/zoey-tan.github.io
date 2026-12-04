@@ -1,0 +1,15 @@
+---
+type Props = {
+  text?: string;
+};
+
+const {
+  text = 'Placeholder content: update this entry when final public details are ready.'
+} = Astro.props;
+---
+
+<p
+  class="rounded-md border border-accent/25 bg-accent/10 px-3 py-2 font-mono text-xs leading-5 text-accent-soft"
+>
+  {text}
+</p>

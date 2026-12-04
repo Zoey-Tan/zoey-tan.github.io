@@ -1,0 +1,32 @@
+---
+type Presentation = {
+  title: string;
+  event: string;
+  date: string;
+  location: string;
+  description: string;
+  links: { label: string; href: string }[];
+};
+
+const { presentation } = Astro.props as { presentation: Presentation };
+---
+
+<article class="rounded-lg border border-line/20 bg-surface-panel/45 p-5">
+  <p class="font-mono text-xs text-text-faint">
+    {presentation.event} · {presentation.date}
+  </p>
+  <h3 class="mt-2 font-display text-lg font-semibold text-text-primary">
+    {presentation.title}
+  </h3>
+  <p class="mt-1 text-sm text-text-faint">{presentation.location}</p>
+  <p class="mt-3 leading-7 text-text-secondary">{presentation.description}</p>
+  <div class="mt-4 flex gap-3 text-sm font-semibold">
+    {
+      presentation.links.map((link) => (
+        <a class="text-accent hover:text-accent-soft" href={link.href}>
+          {link.label}
+        </a>
+      ))
+    }
+  </div>
+</article>

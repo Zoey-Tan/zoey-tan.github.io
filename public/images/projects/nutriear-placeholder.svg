@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title">
+  <title id="title">NutriEar project placeholder image</title>
+  <rect width="960" height="600" fill="#061d36"/>
+  <path d="M90 390C170 230 265 470 350 320S525 130 620 300s155 115 250-30" fill="none" stroke="#53c7e6" stroke-width="10" stroke-linecap="round"/>
+  <path d="M150 160h660M150 440h660M240 95v410M480 95v410M720 95v410" stroke="#4f7194" stroke-opacity=".28" stroke-width="2"/>
+  <circle cx="350" cy="320" r="22" fill="#88c2da"/>
+  <circle cx="620" cy="300" r="22" fill="#53c7e6"/>
+  <text x="72" y="92" fill="#eaf5ff" font-family="JetBrains Mono, monospace" font-size="34" font-weight="700">NutriEar</text>
+  <text x="72" y="135" fill="#a2b4ca" font-family="Inter, sans-serif" font-size="24">nutrition-aware earable sensing</text>
+</svg>

@@ -1,0 +1,38 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHeader from '@components/common/PageHeader.astro';
+import Section from '@components/common/Section.astro';
+import Tag from '@components/common/Tag.astro';
+import PlaceholderNotice from '@components/common/PlaceholderNotice.astro';
+import { site } from '@config/site';
+---
+
+<BaseLayout title={`About | ${site.name}`}>
+  <PageHeader
+    eyebrow="About"
+    title="Zoey Xiaochen Tan"
+    description="A concise academic profile page for biography, research framing, and collaboration context."
+  />
+  <Section>
+    <div class="grid gap-6 md:grid-cols-[1.2fr_0.8fr]">
+      <div class="panel rounded-lg p-6">
+        <p class="leading-8 text-text-secondary">
+          I am a PhD student in machine learning at the University of Cambridge.
+          My research identity centres on machine learning for multimodal human
+          sensing, with a current emphasis on earable and nutrition-aware
+          sensing. This biography is placeholder text intended to be replaced
+          with a precise public version.
+        </p>
+        <div class="mt-6">
+          <PlaceholderNotice />
+        </div>
+      </div>
+      <aside class="rounded-lg border border-line/20 bg-surface-panel/45 p-6">
+        <p class="technical-label">Interests</p>
+        <div class="mt-4 flex flex-wrap gap-2">
+          {site.researchInterests.map((interest) => <Tag label={interest} />)}
+        </div>
+      </aside>
+    </div>
+  </Section>
+</BaseLayout>

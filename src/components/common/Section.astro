@@ -1,0 +1,12 @@
+---
+type Props = {
+  id?: string;
+  class?: string;
+};
+
+const { id, class: className = '' } = Astro.props;
+---
+
+<section id={id} class={`container-page py-12 md:py-16 ${className}`}>
+  <slot />
+</section>

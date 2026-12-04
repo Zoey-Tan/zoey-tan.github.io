@@ -1,0 +1,21 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHeader from '@components/common/PageHeader.astro';
+import Section from '@components/common/Section.astro';
+import TeachingCard from '@components/cards/TeachingCard.astro';
+import { site } from '@config/site';
+import teaching from '@data/teaching.json';
+---
+
+<BaseLayout title={`Teaching | ${site.name}`}>
+  <PageHeader
+    eyebrow="Teaching"
+    title="Teaching and Supervision"
+    description="Teaching, supervision, mentoring, and lab support entries can be added here as they become public."
+  />
+  <Section>
+    <div class="grid gap-4 md:grid-cols-2">
+      {teaching.map((item) => <TeachingCard teaching={item} />)}
+    </div>
+  </Section>
+</BaseLayout>

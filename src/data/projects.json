@@ -1,0 +1,41 @@
+[
+  {
+    "title": "NutriEar / Nutrition-Aware Earable Sensing",
+    "slug": "nutriear",
+    "shortDescription": "Editable project placeholder for using earable signals to reason about dietary behaviour and nutrition-aware sensing.",
+    "longDescription": "This placeholder project page is reserved for NutriEar-related work. Update it with the actual research question, sensing modalities, model design, evaluation setup, collaborators, and publication links when the details are ready to share publicly.",
+    "thumbnail": "/images/projects/nutriear-placeholder.svg",
+    "tags": ["earables", "nutrition", "multimodal ML"],
+    "status": "Active research placeholder",
+    "links": [
+      { "label": "Project notes", "href": "#" },
+      { "label": "Paper", "href": "#" }
+    ],
+    "featured": true,
+    "hasDetailPage": true
+  },
+  {
+    "title": "Earable Bite / Intake Estimation",
+    "slug": "earable-intake-estimation",
+    "shortDescription": "Editable placeholder for bite, chew, intake, or meal-event estimation from near-ear signals.",
+    "longDescription": "Use this page to describe the signal processing and modelling setup once the public framing is final. Placeholder copy intentionally avoids final performance claims.",
+    "thumbnail": "/images/projects/earable-intake-placeholder.svg",
+    "tags": ["intake estimation", "signal processing", "wearable ML"],
+    "status": "Exploratory placeholder",
+    "links": [{ "label": "Materials", "href": "#" }],
+    "featured": true,
+    "hasDetailPage": true
+  },
+  {
+    "title": "Low-Cost Olfactory Sensing for Food Deterioration",
+    "slug": "olfactory-food-deterioration",
+    "shortDescription": "Editable placeholder for low-cost sensing and machine learning around food freshness or deterioration signals.",
+    "longDescription": "This placeholder is for food deterioration sensing work. Replace with accurate sensor details, dataset notes, model families, and any public outputs when available.",
+    "thumbnail": "/images/projects/olfactory-placeholder.svg",
+    "tags": ["olfactory sensing", "food deterioration", "low-cost sensing"],
+    "status": "Placeholder",
+    "links": [{ "label": "Project link", "href": "#" }],
+    "featured": true,
+    "hasDetailPage": true
+  }
+]

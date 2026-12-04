@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" role="img" aria-labelledby="title">
+  <title id="title">Olfactory sensing placeholder image</title>
+  <rect width="960" height="600" fill="#071b31"/>
+  <g stroke="#4f7194" stroke-opacity=".34" stroke-width="2">
+    <path d="M120 180h720M120 300h720M120 420h720"/>
+    <path d="M240 105v390M480 105v390M720 105v390"/>
+  </g>
+  <g fill="none" stroke="#53c7e6" stroke-width="10" stroke-linecap="round">
+    <path d="M280 390c60-62 22-122 84-178"/>
+    <path d="M455 420c88-86 12-158 105-235"/>
+    <path d="M640 380c52-58 35-116 98-166"/>
+  </g>
+  <circle cx="480" cy="430" r="44" fill="#88c2da" fill-opacity=".26" stroke="#88c2da" stroke-width="4"/>
+  <text x="72" y="92" fill="#eaf5ff" font-family="JetBrains Mono, monospace" font-size="34" font-weight="700">olfactory.sense</text>
+  <text x="72" y="135" fill="#a2b4ca" font-family="Inter, sans-serif" font-size="24">low-cost food deterioration sensing</text>
+</svg>

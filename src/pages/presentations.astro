@@ -1,0 +1,25 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHeader from '@components/common/PageHeader.astro';
+import Section from '@components/common/Section.astro';
+import PresentationCard from '@components/cards/PresentationCard.astro';
+import { site } from '@config/site';
+import presentations from '@data/presentations.json';
+---
+
+<BaseLayout title={`Presentations | ${site.name}`}>
+  <PageHeader
+    eyebrow="Presentations"
+    title="Talks, Posters, and Presentations"
+    description="A future home for talks, posters, invited seminars, and conference presentations."
+  />
+  <Section>
+    <div class="grid gap-4 md:grid-cols-2">
+      {
+        presentations.map((presentation) => (
+          <PresentationCard presentation={presentation} />
+        ))
+      }
+    </div>
+  </Section>
+</BaseLayout>

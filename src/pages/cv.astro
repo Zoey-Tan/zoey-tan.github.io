@@ -1,0 +1,58 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import PageHeader from '@components/common/PageHeader.astro';
+import Section from '@components/common/Section.astro';
+import ButtonLink from '@components/common/ButtonLink.astro';
+import PlaceholderNotice from '@components/common/PlaceholderNotice.astro';
+import { site } from '@config/site';
+---
+
+<BaseLayout title={`CV | ${site.name}`}>
+  <PageHeader
+    eyebrow="CV"
+    title="Curriculum Vitae"
+    description="A structured web CV placeholder with a PDF download target ready for the real document."
+  />
+  <Section>
+    <div class="grid gap-6 md:grid-cols-[0.8fr_1.2fr]">
+      <aside class="panel rounded-lg p-6">
+        <p class="technical-label">Download</p>
+        <div class="mt-4">
+          <ButtonLink href="/cv.pdf" variant="primary"
+            >Download PDF CV</ButtonLink
+          >
+        </div>
+        <p class="mt-4 text-sm leading-6 text-text-secondary">
+          Replace `public/cv.pdf` with the real PDF when ready.
+        </p>
+      </aside>
+      <div class="space-y-5">
+        <section
+          class="rounded-lg border border-line/20 bg-surface-panel/45 p-5"
+        >
+          <h2 class="font-display text-xl font-semibold text-text-primary">
+            Education
+          </h2>
+          <p class="mt-3 leading-7 text-text-secondary">
+            PhD Student in Machine Learning, University of Cambridge. Additional
+            details intentionally left as placeholders.
+          </p>
+        </section>
+        <section
+          class="rounded-lg border border-line/20 bg-surface-panel/45 p-5"
+        >
+          <h2 class="font-display text-xl font-semibold text-text-primary">
+            Research
+          </h2>
+          <p class="mt-3 leading-7 text-text-secondary">
+            Machine learning for multimodal human sensing, earable sensing, and
+            nutrition-aware sensing.
+          </p>
+        </section>
+        <PlaceholderNotice
+          text="Do not treat this web CV as final. Add real entries only after checking dates, titles, and public wording."
+        />
+      </div>
+    </div>
+  </Section>
+</BaseLayout>

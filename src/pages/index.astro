@@ -1,0 +1,105 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import TypewriterGreeting from '@components/sections/TypewriterGreeting.astro';
+import { site } from '@config/site';
+import publications from '@data/publications.json';
+
+const nav = [
+  ['About', '#about'], ['Updates', '#news'], ['Research', '#research'],
+  ['Publications', '#publications'], ['Contact', 'mailto:xt229@cam.ac.uk']
+];
+const profileLinks = [
+  ['CV', '/CV_xt229_2026.pdf'],
+  ['Email', 'mailto:xt229@cam.ac.uk'],
+  ['Google Scholar', 'https://scholar.google.com/citations?user=6reVKIYAAAAJ&hl=en&authuser=1&oi=ao'],
+  ['GitHub', 'https://github.com/Zoey-Tan'],
+  ['LinkedIn', 'https://www.linkedin.com/in/zoeytanxc/']
+];
+const researchProjects = [
+  ['Nutrition-aware food type classification', 'NutriEar uses in-ear audio to classify food types for nutrition-aware dietary monitoring.'],
+  ['Texture-aware bite mass prediction', 'Predicting per-bite mass from multimodal earable signals while modelling how food texture affects the estimate.'],
+  ['Uncertainty-based cross-device olfaction detection', 'Detecting food-related odours with low-cost sensors and measuring uncertainty when models transfer across devices.']
+];
+---
+
+<BaseLayout homepage>
+  <div class="home-shell">
+    <aside class="home-profile" aria-label="Profile">
+      <a class="home-profile-brand" href="/" aria-label="Zoey Tan homepage">ZT<span>.</span></a>
+      <div class="profile-inner">
+        <div class="profile-portrait">
+          <img class="profile-image" src={site.profileImage.src} alt={site.profileImage.alt} width="1500" height="1755" />
+        </div>
+        <p class="profile-name">Zoey Xiaochen Tan</p>
+        <p class="profile-role">2nd-year PhD<br />MEng and BA in Computer Science<br />University of Cambridge</p>
+        <p class="profile-description">ML with Sensing Signals</p>
+        <div class="profile-rule"></div>
+        <nav class="profile-nav" aria-label="Homepage sections">
+          {nav.map(([label, href]) => <a href={href}>{label}</a>)}
+        </nav>
+      </div>
+      <div class="profile-bottom"><span>Cambridge, UK</span></div>
+    </aside>
+
+    <div class="home-main">
+      <header class="home-mobile-header"><a href="/">Zoey X<span>.</span> Tan</a><a href="mailto:xt229@cam.ac.uk">Contact</a></header>
+      <div class="home-content">
+        <section class="home-intro" id="about">
+          <TypewriterGreeting />
+          <h1>Making sense of<br class="mobile-headline-break" /> <em>everyday signals.</em></h1>
+          <div class="intro-columns">
+            <div>
+              <p class="intro-lead">Hi, I am Zoey (Xiaochen) Tan, a second-year PhD student in the <a href="https://mobile-systems.cl.cam.ac.uk/index.html">Mobile Systems Research Lab</a> at the University of Cambridge, supervised by <a href="https://www.cl.cam.ac.uk/~cm542/">Prof. Cecilia Mascolo</a>.</p>
+              <nav class="profile-links mobile-profile-links" aria-label="Profile links">
+                {profileLinks.map(([label, href], index) => <span class="profile-link-item">{index > 0 && <span class="profile-link-separator" aria-hidden="true">/</span>}<a href={href}>{label}</a></span>)}
+              </nav>
+              <img class="mobile-intro-photo" src="/images/profile/zoey-mobile.png" alt="Zoey Xiaochen Tan in graduation dress" width="1066" height="500" loading="lazy" />
+              <p>My research focuses on the intersection of machine learning, wearable sensing, and human-centred health technologies. My current research targets multimodal sensing for dietary monitoring. More broadly, I am interested in robust machine learning for real-world sensing systems, including continual learning, active learning, uncertainty estimation, out-of-distribution generalisation, and efficient on-device deployment.</p>
+              <p>I received my Bachelor’s and Master’s degrees from the School of Computer Science and Technology at the University of Cambridge. I am a member of Wolfson College and currently provide CS supervisions to undergraduate students from Wolfson College and Jesus College. My study is supported by the Cambridge Trust-CSC Scholarship.</p>
+              <nav class="profile-links desktop-profile-links" aria-label="Profile links">
+                {profileLinks.map(([label, href], index) => <span class="profile-link-item">{index > 0 && <span class="profile-link-separator" aria-hidden="true">/</span>}<a href={href}>{label}</a></span>)}
+              </nav>
+            </div>
+            <div class="intro-side-note"><span class="small-label">CURRENT FOCUS</span><p>Earables<br />Smart Glasses<br />World Models<br />Representation Learning<br />Prior-fitted Networks</p></div>
+          </div>
+        </section>
+
+        <section class="home-section" id="news">
+          <div class="section-heading"><span class="section-index">01 / IN BRIEF</span><h2>Updates</h2><p>News from me, my research (and beyond).</p></div>
+          <div class="news-list">
+            <div class="news-row"><span>June 2026</span><p>My presentation on <a href="https://dl.acm.org/doi/full/10.1145/3774906.3802763">NutriEar</a> won the best presentation award at <a href="https://mobiuk.org/2026/">MobiUK 2026</a>.</p></div>
+            <div class="news-row"><span>May 2026</span><p>I am pleased to present <a href="https://dl.acm.org/doi/full/10.1145/3774906.3802763">NutriEar</a> at <a href="https://sensys.acm.org/2026/">SenSys'26</a>.</p></div>
+            <div class="news-row"><span>January 2026</span><p>I passed my first-year viva — many thanks to my examiners for their feedback and insights.</p></div>
+          </div>
+        </section>
+
+        <section class="home-section" id="research">
+          <div class="section-heading"><span class="section-index">02 / WHAT I STUDY</span><h2>Research</h2><p>Machine learning for sensing in the real world.</p></div>
+          <p class="section-intro">My work asks how small, personal sensors can capture meaningful aspects of daily life, and how learning systems can remain useful when those signals change across people and situations.</p>
+          <div class="theme-list">{researchProjects.map(([title, description], index) => <div class="theme-row"><span>0{index + 1}</span><h3>{title}</h3><p>{description}</p></div>)}</div>
+        </section>
+
+        <section class="home-section" id="publications">
+          <div class="section-heading"><span class="section-index">03 / SELECTED WORK</span><h2>Publications</h2><p>Selected peer-reviewed papers.</p></div>
+          <div class="publication-list">
+            {publications.map((publication, index) =>
+              <article class="publication-entry">
+                <div class="publication-art" style={`--publication-image: url('${publication.thumbnail}')`} aria-hidden="true">
+                  <span>0{index + 1} / {publication.date}</span>
+                </div>
+                <div class="publication-copy">
+                  <span class="small-label">{publication.venue} <span aria-hidden="true">·</span> {publication.date}</span>
+                  <h3>{publication.title}</h3>
+                  <p class="publication-authors">{publication.authors.join(', ')}</p>
+                  <a href={publication.paperLink} target="_blank" rel="noopener noreferrer">Read paper <span aria-hidden="true">↗</span></a>
+                </div>
+              </article>
+            )}
+          </div>
+        </section>
+
+        <footer class="home-footer"><span>© {new Date().getFullYear()} Zoey Xiaochen Tan</span><span>Designed for the curious.</span></footer>
+      </div>
+    </div>
+  </div>
+</BaseLayout>
