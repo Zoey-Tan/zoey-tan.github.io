@@ -106,8 +106,8 @@ Profile images:
 
 - `public/images/profile/`
 
-The homepage CV link points to `public/CV_xt229_2026.pdf`. The separate `/cv`
-page is still a placeholder and references `/cv.pdf`.
+The homepage CV link and the separate `/cv` page both point to
+`public/CV_xt229_2026.pdf`. The web summary on `/cv` is still being prepared.
 
 ## Design Notes
 
